@@ -8,8 +8,8 @@
 //              by the built index.html, so the shell boots fully offline.
 // The literal values below are the unstamped fallback and never ship from a
 // stamped build.
-const CACHE = "wordbog-party-0e58d541";
-const PRECACHE = ["./", "./index.html", "./assets/index-BFuAc052.js", "./assets/index-Cb1bnV95.css"];
+const CACHE = "wordbog-party-c67104be";
+const PRECACHE = ["./", "./index.html", "./assets/index-BWtIJp1E.css", "./assets/index-ITWHcCAl.js"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE)));
   self.skipWaiting();

@@ -60,8 +60,10 @@
       <!-- TODO(launch): point at the App Store listing once live.
            Until then this goes to the site home page. -->
       <a class="btn primary" href="index.html" id="get">Get WordBog</a>
-      <p class="muted">Already installed? Your device may have blocked the
-      automatic handoff &mdash; tap "Open in WordBog" above again.</p>
+      <p class="muted" id="missing-note">Already installed? Your browser may have
+      blocked the automatic handoff. In WordBog, open <strong>Play &rarr; Have a
+      board code?</strong> and type the code above &mdash; or tap "Open in
+      WordBog" again.</p>
     </div>
   </div>
 </div>
@@ -81,9 +83,18 @@
       ? ' \u00b7 ' + Math.floor(duration / 60) + ':' + String(Number(duration) % 60).padStart(2, '0')
       : '');
 
-  // Without a valid seed there's nothing to hand off: hide the button.
   var open = document.getElementById('open');
-  if (!seed) { open.style.display = 'none'; return; }
+  var missing = document.getElementById('missing');
+  // Without a valid seed there is nothing to hand off: say so instead of
+  // silently hiding the button.
+  if (!seed) {
+    open.style.display = 'none';
+    missing.style.display = 'block';
+    document.getElementById('missing-note').textContent =
+      'This link has no board code in it \u2014 ask for the link again.';
+    document.getElementById('get').textContent = 'Go to the WordBog site';
+    return;
+  }
 
   var deep = 'wordbog://play?seed=' + encodeURIComponent(seed) +
              '&size=' + size + '&board=' + board;
@@ -98,8 +109,9 @@
     window.location.href = deep;
     setTimeout(function () {
       if (!document.hidden && Date.now() - left < 2500) {
-        document.getElementById('missing').style.display = 'block';
-        document.getElementById('open').style.display = 'none';
+        // The button stays: in-app browsers often block the scheme the
+        // first time and allow it on a second tap.
+        missing.style.display = 'block';
       }
     }, 1200);
   });

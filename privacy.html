@@ -16,23 +16,24 @@
 
 <div class="wrap">
   <h1>WordBog Privacy Policy</h1>
-  <p class="tagline">WordBog is built so there is nothing to collect.</p>
+  <p class="tagline">WordBog is built so the apps collect nothing — with one exception, explained below.</p>
 
   <div class="tray">
     <h2>What WordBog does not do</h2>
     <ul class="checks">
-      <li><strong>No data collection.</strong> No accounts, no analytics, no advertising SDKs, no trackers. Nothing is sent to the developer.</li>
+      <li><strong>No data collection in the native apps.</strong> No accounts, no analytics, no advertising SDKs, no trackers. The iOS and Android apps send nothing to the developer. (WordBog Party on the web is the exception — see below.)</li>
       <li><strong>No photos leave your device.</strong> The photo solver runs entirely on your device using Apple's Vision framework. Photos are held in memory only — they are never saved to disk by WordBog and never uploaded.</li>
-      <li><strong>No network requests.</strong> The dictionary is bundled in the app. WordBog itself never connects to a server.</li>
+      <li><strong>No network requests from the native apps.</strong> The dictionary is bundled in the app. The iOS and Android apps themselves never connect to a server — except Apple's Game Center, if you choose to play online (see below).</li>
     </ul>
   </div>
 
   <div class="tray">
     <h2>What stays on your device</h2>
     <ul class="checks">
-      <li><strong>Game history, saved boards, and Daily Bog results</strong> are stored locally with SwiftData and never leave the device. You can delete them at any time from the History and Saved tabs.</li>
+      <li><strong>Game history and saved boards</strong> are stored locally with SwiftData and never leave the device. You can delete them at any time from the History and Saved tabs.</li>
       <li><strong>Settings</strong> (sounds, haptics, dictionary choice) are stored locally.</li>
-      <li><strong>Crash diagnostics</strong>, if Apple's MetricKit produces them, stay on your device unless you explicitly share them from Settings → Diagnostics.</li>
+      <li><strong>Crash diagnostics</strong>, if Apple's MetricKit produces them, stay on your device unless you explicitly share them from Settings &rarr; Diagnostics.</li>
+      <li><strong>Daily Bog results</strong> are stored locally like the rest of your history.</li>
     </ul>
   </div>
 
@@ -43,16 +44,28 @@
     (e.g. "Greg's iPhone") is visible to other WordBog players on the same
     network so they can find your match. It never leaves your local network.</p>
     <p><strong>Online matches and Daily Bog standings</strong> use Apple's Game Center.
-    If you choose to play online or submit a score, Apple's Game Center service
-    handles matchmaking and shows your Game Center display name to other
-    players, exactly as it does for every Game Center game. That name is
-    processed by Apple under Apple's own privacy policy; the developer
-    receives nothing.</p>
+    If you choose to play online, Apple's Game Center service handles
+    matchmaking and shows your Game Center display name to other players,
+    exactly as it does for every Game Center game. That name is processed by
+    Apple under Apple's own privacy policy; the developer receives nothing.</p>
+  </div>
+
+  <div class="tray">
+    <h2>WordBog Party (web)</h2>
+    <p>WordBog Party is the browser-based party mode: phones join a TV-hosted game
+    through a short 4-letter room code. It is the one part of WordBog that talks
+    to a server run by the developer, and it works like this:</p>
+    <ul class="checks">
+      <li><strong>What goes to the relay.</strong> When you join a party room, the relay (a Cloudflare Worker + Durable Object) receives your chosen player name, the words you submit, your score, and a random identity token for your seat, so you can reconnect if you drop. No account, no email, no device identifier.</li>
+      <li><strong>What is stored.</strong> The room's roster, round state, and results are kept in the relay only while the party is alive, so a dropped connection or a server restart doesn't kill the game. Rooms are deleted after 3 hours without activity, and a room's stored copy is deleted with it.</li>
+      <li><strong>Who can join.</strong> Anyone who knows (or guesses) the room's 4-letter code can join that room while it is alive. Room codes are unlisted — they are only shown to the host — but they are not passwords, and there is no account or payment check at the door. Treat a code like a link you'd share with friends, not a secret.</li>
+      <li><strong>What never leaves your device.</strong> Photos for the photo solver still never leave your device, and your solo game history and saved boards still never leave your device.</li>
+    </ul>
   </div>
 
   <div class="tray">
     <h2>Contact</h2>
-    <p>Questions about this policy: see the <a href="index.html">support page</a>.</p>
+    <p>Questions about this policy: email <a href="mailto:wordbog@charred.dev">wordbog@charred.dev</a>, or <a href="https://github.com/gregnazario/wordbog-pages/issues">open an issue on the site's repository</a>.</p>
   </div>
 
   <footer>
